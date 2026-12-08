@@ -382,7 +382,7 @@
 
       // ============ 按日期归档：每个日期一条记录，新增日期只需追加一条 ============
       // 日期键格式 YYYY-MM-DD；今天有数据时默认今天，否则默认最近有数据的日期。
-      var TODAY = "2026-12-08";
+      var TODAY = (function(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");})();
       var HISTORY = {
         "2026-12-07": {
           dateLabel: "2026年12月7日 · 星期一",
